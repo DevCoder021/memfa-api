@@ -1,0 +1,3 @@
+-- Ajouter des messages de test
+-- DÉSACTIVÉ: Les messages statiques ont été supprimés
+-- Pour ajouter des messages de test, utilisez le formulaire de contact directement
