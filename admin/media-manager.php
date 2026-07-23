@@ -580,43 +580,42 @@ function formatDateFR($dateString) {
 
     <!-- SIDEBAR -->
     <?php include 'includes/sidebar.php'; ?>
+    <?php include 'includes/header.php'; ?>
 
     <!-- MAIN CONTENT -->
     <main class="flex-1 flex flex-col h-screen overflow-hidden relative p-4">
         
-        <!-- Header -->
-        <header class="h-20 glass-panel rounded-3xl border-b-0 flex items-center justify-between px-8 sticky top-0 z-10 mb-6">
-            <div class="flex items-center gap-4">
-                <button id="sidebarToggle" class="md:hidden text-slate-600 hover:text-memfa-purple transition-colors">
-                    <i class="fas fa-bars text-xl"></i>
-                </button>
-                <div>
-                    <h2 class="text-2xl font-bold text-slate-900"><?php echo $pageTitle; ?></h2>
-                    <p class="text-sm text-slate-500">Ajoutez, modifiez ou supprimez du contenu.</p>
-                </div>
-            </div>
-            <button onclick="openModal()" class="bg-memfa-purple hover:bg-purple-800 text-white px-6 py-2.5 rounded-xl font-bold shadow-lg shadow-purple-500/20 transition-all flex items-center gap-2 transform hover:scale-105 active:scale-95">
-                <i class="fas fa-plus"></i> Nouveau
-            </button>
-        </header>
+        <?php
+        $mobileTitles = [
+            'news' => 'Actualités',
+            'books' => 'Bibliothèque',
+            'audios' => 'Audios',
+            'live' => 'Direct Live',
+        ];
+        $pageHeaderTitle = $pageTitle;
+        $pageHeaderSubtitle = 'Ajoutez, modifiez ou supprimez du contenu.';
+        $pageHeaderMobileTitle = $mobileTitles[$type] ?? 'Médias';
+        $pageHeaderActions = '<button onclick="openModal()" class="bg-memfa-purple hover:bg-purple-800 text-white px-4 sm:px-6 py-2.5 rounded-xl font-bold shadow-lg shadow-purple-500/20 transition-all flex items-center gap-2 transform hover:scale-105 active:scale-95 shrink-0 text-sm sm:text-base"><i class="fas fa-plus"></i> <span class="hidden sm:inline">Nouveau</span></button>';
+        include 'includes/page-header.php';
+        ?>
 
         <!-- Content Area -->
         <div class="flex-1 overflow-y-auto px-2 scroll-smooth">
             
             <!-- LISTE DES ÉLÉMENTS -->
-            <div class="glass-panel rounded-3xl shadow-soft p-8 fade-in-up">
+            <div class="glass-panel rounded-3xl shadow-soft p-4 sm:p-8 fade-in-up">
                 
                 <?php if ($type === 'news'): ?>
-                    <div class="flex justify-between items-center mb-8">
+                    <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6 sm:mb-8">
                         <h3 class="text-lg font-bold text-slate-900">Liste des Actualités</h3>
-                        <div class="relative">
+                        <div class="relative w-full sm:w-64">
                             <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400"></i>
-                            <input type="text" placeholder="Rechercher un article..." class="pl-10 pr-4 py-2 bg-white/50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-memfa-purple/20 w-64">
+                            <input type="text" placeholder="Rechercher un article..." class="w-full pl-10 pr-4 py-2 bg-white/50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-memfa-purple/20">
                         </div>
                     </div>
 
                     <!-- GRILLE D'ARTICLES -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-8">
                         <?php
                         require_once __DIR__ . '/../config/db.php';
                         try {
@@ -675,16 +674,16 @@ function formatDateFR($dateString) {
                     </div>
 
                 <?php elseif ($type === 'books'): ?>
-                    <div class="flex justify-between items-center mb-8">
+                    <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6 sm:mb-8">
                         <h3 class="text-lg font-bold text-slate-900">Liste des Livres</h3>
-                        <div class="relative">
+                        <div class="relative w-full sm:w-64">
                             <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400"></i>
-                            <input type="text" placeholder="Rechercher un livre..." class="pl-10 pr-4 py-2 bg-white/50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-memfa-purple/20 w-64">
+                            <input type="text" placeholder="Rechercher un livre..." class="w-full pl-10 pr-4 py-2 bg-white/50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-memfa-purple/20">
                         </div>
                     </div>
 
                     <!-- GRILLE DE LIVRES -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-8">
                         <?php
                         require_once __DIR__ . '/../config/db.php';
                         try {
@@ -742,16 +741,16 @@ function formatDateFR($dateString) {
                     </div>
 
                 <?php elseif ($type === 'audios'): ?>
-                    <div class="flex justify-between items-center mb-8">
+                    <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6 sm:mb-8">
                         <h3 class="text-lg font-bold text-slate-900">Liste des Audios / Podcasts</h3>
-                        <div class="relative">
+                        <div class="relative w-full sm:w-64">
                             <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400"></i>
-                            <input type="text" placeholder="Rechercher un audio..." class="pl-10 pr-4 py-2 bg-white/50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-memfa-purple/20 w-64">
+                            <input type="text" placeholder="Rechercher un audio..." class="w-full pl-10 pr-4 py-2 bg-white/50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-memfa-purple/20">
                         </div>
                     </div>
 
                     <!-- GRILLE D'AUDIOS -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-8">
                         <?php
                         require_once __DIR__ . '/../config/db.php';
                         try {
@@ -814,16 +813,16 @@ function formatDateFR($dateString) {
                     </div>
 
                 <?php elseif ($type === 'live'): ?>
-                    <div class="flex justify-between items-center mb-8">
+                    <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6 sm:mb-8">
                         <h3 class="text-lg font-bold text-slate-900">Gestion du Direct</h3>
-                        <div class="relative">
+                        <div class="relative w-full sm:w-64">
                             <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400"></i>
-                            <input type="text" placeholder="Rechercher un live..." class="pl-10 pr-4 py-2 bg-white/50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-memfa-purple/20 w-64">
+                            <input type="text" placeholder="Rechercher un live..." class="w-full pl-10 pr-4 py-2 bg-white/50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-memfa-purple/20">
                         </div>
                     </div>
 
                     <!-- GRILLE DES LIVES -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-8">
                         <?php
                         require_once __DIR__ . '/../config/db.php';
                         try {
@@ -867,10 +866,10 @@ function formatDateFR($dateString) {
                                                 ' . htmlspecialchars($video_url) . '
                                             </p>
                                             
-                                            <div class="flex items-center justify-between pt-4 border-t border-slate-50">
+                                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-4 border-t border-slate-50">
                                                 <span class="text-xs text-gray-400"><i class="far fa-calendar mr-1"></i> ' . $date_fr . '</span>
                                                 
-                                                <div class="flex gap-2">
+                                                <div class="flex flex-wrap gap-2 justify-start sm:justify-end">
                                                     <!-- BOUTON TOGGLE ACTIVER/DÉSACTIVER -->
                                                     <button onclick="toggleLiveStatus(' . $id . ')" 
                                                         class="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold border transition-all ' . $toggleClass . '" 
@@ -1038,7 +1037,7 @@ function formatDateFR($dateString) {
             </div>
 
             <!-- Footer Modal -->
-            <div class="p-6 border-t border-gray-100 bg-gray-50 flex justify-end gap-3 shrink-0">
+            <div class="p-4 sm:p-6 border-t border-gray-100 bg-gray-50 flex flex-col-reverse sm:flex-row justify-end gap-3 shrink-0">
                 <button onclick="closeModal()" class="px-6 py-3 rounded-xl border border-slate-300 text-slate-600 font-bold hover:bg-white hover:border-slate-400 transition-all">Annuler</button>
                 <button onclick="submitItem()" class="px-8 py-3 rounded-xl bg-gradient-to-r from-memfa-purple to-purple-800 text-white font-bold shadow-lg shadow-purple-500/30 hover:shadow-purple-500/50 hover:-translate-y-0.5 transition-all flex items-center gap-2">
                     <i class="fas fa-paper-plane"></i> Publier
@@ -1050,20 +1049,34 @@ function formatDateFR($dateString) {
     <!-- Scripts -->
     <script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
     <script>
-        // Initialisation de Quill
-        var quill = new Quill('#content-editor', {
-            theme: 'snow',
-            modules: {
-                toolbar: [[{ 'header': [1, 2, 3, false] }], ['bold', 'italic', 'underline', 'strike'], [{ 'list': 'ordered'}, { 'list': 'bullet' }], ['clean']]
-            },
-            placeholder: 'Rédigez votre message inspirant ici...'
-        });
+        var quill = null;
+        function initializeEditor() {
+            const editorContainer = document.getElementById('content-editor');
+            if (typeof Quill !== 'undefined' && editorContainer) {
+                quill = new Quill('#content-editor', {
+                    theme: 'snow',
+                    modules: {
+                        toolbar: [[{ 'header': [1, 2, 3, false] }], ['bold', 'italic', 'underline', 'strike'], [{ 'list': 'ordered'}, { 'list': 'bullet' }], ['clean']]
+                    },
+                    placeholder: 'Rédigez votre message inspirant ici...'
+                });
+            } else if (editorContainer) {
+                const textarea = document.createElement('textarea');
+                textarea.id = 'content-textarea';
+                textarea.className = 'w-full min-h-[180px] p-4 rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-memfa-purple focus:ring-4 focus:ring-purple-100';
+                textarea.placeholder = 'Rédigez votre message inspirant ici...';
+                textarea.style.minHeight = '220px';
+                editorContainer.parentNode.replaceChild(textarea, editorContainer);
+            }
+        }
 
+        var currentPageType = new URLSearchParams(window.location.search).get('type') || 'news';
         let selectedFiles = [];
         let isEditMode = false;
         let currentEditId = null;
         let currentEditType = 'news';
-        const currentPageType = new URLSearchParams(window.location.search).get('type') || 'news';
+
+        initializeEditor();
 
         function previewImages(input) {
             const grid = document.getElementById('imagePreviewGrid');
@@ -1308,7 +1321,10 @@ function formatDateFR($dateString) {
                 .then(data => {
                     if (data.success) {
                         document.getElementById('itemTitle').value = data.data.titre;
-                        quill.root.innerHTML = data.data.contenu;
+                        if (quill) {
+                            quill.setContents([]);
+                            quill.clipboard.dangerouslyPasteHTML(data.data.contenu || '');
+                        }
                         if(data.data.date_evenement) {
                             document.getElementById('eventDate').value = data.data.date_evenement.split(' ')[0];
                         }
