@@ -52,7 +52,7 @@ composer install
 - `data/memfa_db.sql`
 - éventuellement `data/add_missing_tables.sql`, `data/add_test_messages.sql`, `data/add_test_notifications.sql`
 
-4. Configurer la connexion MySQL dans `config/db.php` :
+4. Configurer la connexion MySQL. En local, les valeurs par défaut de `config/db.php` utilisent XAMPP :
 
 ```php
 private $host = "localhost";
@@ -60,6 +60,18 @@ private $db_name = "memfa_db";
 private $username = "root";
 private $password = "";
 ```
+
+En production, définir ces variables dans la configuration de l'hébergeur (le fichier `.env` n'est pas chargé automatiquement par PHP) :
+
+```text
+DB_HOST=...
+DB_NAME=...
+DB_USER=...
+DB_PASSWORD=...
+FRONTEND_URLS=https://memfa.vercel.app,http://localhost:3000
+```
+
+La base de production doit également être initialisée avec `data/memfa_db.sql`. L'URL appelée par le frontend doit pointer vers l'installation PHP, par exemple `https://votre-domaine-api/public/index.php?action=getActualites`, et non vers l'URL du frontend Vercel.
 
 5. Si nécessaire, ajuster les paramètres SMTP dans `.env` ou le code d’envoi d’e-mails.
 
@@ -114,6 +126,28 @@ http://localhost/memfa-api/public/index.php?action=getActualites
 - Externaliser la configuration dans un fichier `.env`
 - Ajouter des tests automatisés
 - Documenter chaque endpoint avec Swagger/OpenAPI
+
+## Configuration de production
+
+Le fichier `.env` doit être placé à la racine de `memfa-api` et contenir les identifiants de la base de production :
+
+```text
+DB_HOST=...
+DB_NAME=...
+DB_USER=...
+DB_PASSWORD=...
+FRONTEND_URLS=https://memfa.vercel.app
+```
+
+L’API charge maintenant automatiquement ce fichier. Sur un hébergement qui fournit les variables d’environnement directement, celles-ci restent prioritaires.
+
+Après configuration, tester :
+
+```text
+http://admin-memfa.site.je/public/?action=getActualites
+```
+
+La réponse doit être un tableau JSON contenant les actualités publiées. Vérifier aussi que `memfa_db.sql` a été importé dans la base indiquée par `DB_NAME`.
 
 ## Contacts
 
